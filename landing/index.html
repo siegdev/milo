@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meet Milo — All your messaging apps in one fast, free desktop hub</title>
+    <meta
+      name="description"
+      content="Meet Milo: WhatsApp, Slack, Discord, Gmail, Telegram, and Notion in one lightweight desktop app. Unlimited services, RAM saver, Split View, and 100% free."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="#" class="brand">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="milo-nav-bg" x1="3" y1="3" x2="37" y2="37" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#232056" />
+                <stop offset="0.58" stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#7C3AED" />
+              </linearGradient>
+              <radialGradient id="milo-nav-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 9) rotate(135) scale(20)">
+                <stop stop-color="#38BDF8" stop-opacity="0.48" />
+                <stop offset="1" stop-color="#38BDF8" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="milo-nav-ribbon" x1="20" y1="22" x2="30" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C7D2FE" />
+                <stop offset="1" stop-color="#A5F3FC" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#milo-nav-bg)" />
+            <rect width="40" height="40" rx="11" fill="url(#milo-nav-glow)" />
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
+            <path d="M20 22.8L29 13.2V27.4" stroke="url(#milo-nav-ribbon)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11 27.4V13.2L20 22.8" stroke="#FFFFFF" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20" cy="29.4" r="2.1" fill="#34D399" />
+          </svg>
+          <span>Milo</span>
+        </a>
+
+        <nav class="nav__links">
+          <a href="#recursos" data-i18n="nav_features">Recursos</a>
+          <a href="#comparativo" data-i18n="nav_compare">Milo vs Franz</a>
+          <a href="#precos" data-i18n="nav_pricing">Preços</a>
+          <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+            EN / PT
+          </button>
+          <a href="#downloads" class="btn btn--primary btn--sm" data-i18n="nav_download">Baixar grátis</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero__inner">
+          <span class="pill" data-i18n="hero_pill">Meet Milo • macOS, Windows e Linux • 100% gratuito</span>
+          <h1 class="hero__title">
+            <span class="hero__line1" data-i18n="hero_title_1">Todos os seus mensageiros em um só lugar.</span><br />
+            <span data-i18n="hero_title_2">Mais leve que o Franz. 100% gratuito.</span>
+          </h1>
+          <p class="hero__subtitle" data-i18n="hero_subtitle">
+            Conecte múltiplas contas de WhatsApp, Slack, Discord, Gmail, Telegram e Notion
+            em sessões isoladas — com migração automática do Franz, Tela Dividida, Snippets e
+            economia inteligente de RAM.
+          </p>
+
+          <div class="hero__cta" id="download">
+            <a href="#downloads" class="btn btn--primary btn--lg" id="primary-download-btn">
+              Baixar Milo grátis
+            </a>
+            <a href="#comparativo" class="btn btn--secondary btn--lg" data-i18n="hero_compare">
+              Comparar com o Franz
+            </a>
+          </div>
+          <p class="hero__meta" id="hero-meta">
+            v0.1.0 • Local-first (seus dados nunca saem do seu computador) • Sem precisar criar conta
+          </p>
+
+          <!-- Interactive App Preview Mockup -->
+          <div class="mockup" aria-label="Milo interactive preview">
+            <div class="mockup__bar">
+              <div class="mockup__dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mockup__title" id="mockup-title">WhatsApp Trabalho — Milo</div>
+              <button type="button" class="mockup__split-btn" id="mockup-split-toggle" data-i18n="mockup_split">
+                Tela dividida
+              </button>
+            </div>
+            <div class="mockup__body">
+              <aside class="mockup__rail">
+                <button type="button" class="m-icon m-icon--active" data-app="whatsapp" style="background:#25D366" title="WhatsApp">
+                  WA
+                  <span class="m-badge">3</span>
+                </button>
+                <button type="button" class="m-icon" data-app="slack" style="background:#2B1530" title="Slack">
+                  SL
+                  <span class="m-dot"></span>
+                </button>
+                <button type="button" class="m-icon" data-app="gmail" style="background:#EA4335" title="Gmail">
+                  GM
+                  <span class="m-badge">8</span>
+                </button>
+                <button type="button" class="m-icon" data-app="discord" style="background:#5865F2" title="Discord">
+                  DC
+                </button>
+                <button type="button" class="m-icon m-icon--hibernated" data-app="notion" style="background:#1F1F23" title="Notion">
+                  NT
+                </button>
+              </aside>
+              <div class="mockup__stage" id="mockup-stage">
+                <div class="mockup__pane" id="mockup-main-pane">
+                  <div class="chat-header">
+                    <strong id="pane-app-name">WhatsApp Trabalho</strong>
+                    <span class="chat-tag" data-i18n="mockup_tag">Sessão isolada • Ativo</span>
+                  </div>
+                  <div class="chat-list" id="pane-messages"></div>
+                </div>
+                <div class="mockup__pane mockup__pane--split" id="mockup-split-pane" hidden>
+                  <div class="chat-header">
+                    <strong>Slack — #product</strong>
+                    <span class="chat-tag" data-i18n="mockup_split_tag">Lado a lado</span>
+                  </div>
+                  <div class="chat-list">
+                    <div class="chat-msg"><strong>Ana:</strong> New Milo build is live! 🚀</div>
+                    <div class="chat-msg"><strong>Lucas:</strong> Migrated all my Franz apps in 1 click!</div>
+                    <div class="chat-msg"><strong>Mariana:</strong> Smart hibernation cut RAM usage in half.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="recursos">
+        <div class="container">
+          <h2 class="section__title" data-i18n="feat_title">Feito para quem trabalha o dia inteiro conectado</h2>
+          <p class="section__subtitle" data-i18n="feat_sub">
+            Tudo o que os usuários amam em agregadores desktop — sem travamentos nem pegadinhas.
+          </p>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3 data-i18n="f1_t">Múltiplas contas isoladas</h3>
+              <p data-i18n="f1_d">Rode 2 WhatsApps, 3 Slacks e vários Gmails simultaneamente sem conflito de cookies ou login.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="f2_t">Economia & Monitor de RAM</h3>
+              <p data-i18n="f2_d">Veja o consumo real de memória por app e hiberna apps inativos automaticamente mantendo sua conta conectada.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="f3_t">Tela Dividida Redimensionável</h3>
+              <p data-i18n="f3_d">Acompanhe WhatsApp e Slack ou Gmail e Notion lado a lado na mesma janela ajustando a divisória.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="f4_t">Respostas Rápidas & Lembretes</h3>
+              <p data-i18n="f4_d">Insira textos prontos (/pix, /meeting) em 1 clique e crie lembretes de follow-up com notificação nativa.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="f5_t">Foco, Pomodoro & Bloqueio PIN</h3>
+              <p data-i18n="f5_d">Timer Pomodoro integrado, agendamento de silêncio fora do expediente e proteção instantânea por PIN.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="f6_t">Migração do Franz em 1 clique</h3>
+              <p data-i18n="f6_d">O Milo detecta automaticamente sua instalação local do Franz, Ferdium ou Rambox e traz seus apps sem esforço.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="comparativo">
+        <div class="container">
+          <h2 class="section__title" data-i18n="cmp_title">Por que migrar do Franz para o Milo?</h2>
+          <p class="section__subtitle" data-i18n="cmp_sub">
+            Construímos o Milo para entregar mais velocidade, menos consumo de memória e preço justo no mundo todo.
+          </p>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th data-i18n="cmp_col1">Recurso</th>
+                  <th class="col-orbit">Milo</th>
+                  <th>Franz (Free)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="cmp_r1">Quantidade de serviços</td>
+                  <td class="col-orbit"><strong data-i18n="cmp_r1_m">Ilimitados grátis</strong></td>
+                  <td data-i18n="cmp_r1_f">Máximo 3 serviços</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r2">Tela de espera de 10s (nag screen)</td>
+                  <td class="col-orbit"><strong data-i18n="cmp_r2_m">Zero anúncios ou esperas</strong></td>
+                  <td data-i18n="cmp_r2_f">Sim, exibe espera constante</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r3">Workspaces & Tela Dividida</td>
+                  <td class="col-orbit"><strong data-i18n="cmp_r3_m">Inclusos gratuitamente</strong></td>
+                  <td data-i18n="cmp_r3_f">Apenas no plano pago</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r4">Hibernação + Monitor de RAM</td>
+                  <td class="col-orbit"><strong data-i18n="cmp_r4_m">Inclusos gratuitamente</strong></td>
+                  <td data-i18n="cmp_r4_f">Limitado</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r5">Snippets, Pomodoro, PIN & Roteador de Links</td>
+                  <td class="col-orbit"><strong data-i18n="cmp_r5_m">Inclusos gratuitamente</strong></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r6">Preço futuro (recursos em nuvem)</td>
+                  <td class="col-orbit"><strong data-i18n="cmp_r6_m">Grátis local • Pro ~US$ 2.99/mês</strong></td>
+                  <td>€4 – €8/mo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="precos">
+        <div class="container">
+          <h2 class="section__title" data-i18n="price_title">Grátis para todos. Transparente desde o dia 1.</h2>
+          <p class="section__subtitle" data-i18n="price_sub">
+            Comece sem cartão e sem conta. O uso local no seu computador continuará sempre gratuito.
+          </p>
+
+          <div class="pricing-grid">
+            <div class="price-card price-card--featured">
+              <span class="pill" data-i18n="price_now">Disponível agora</span>
+              <h3>Milo Free</h3>
+              <div class="price-card__value">$0 <span data-i18n="price_mo">/ mês</span></div>
+              <ul>
+                <li data-i18n="p1">Serviços e contas ilimitados</li>
+                <li data-i18n="p2">Workspaces, Tela Dividida e Snippets</li>
+                <li data-i18n="p3">Hibernação e Monitor de RAM</li>
+                <li data-i18n="p4">Pomodoro, PIN Lock e Dark Mode forçado</li>
+                <li data-i18n="p5">Backup local e migração do Franz</li>
+              </ul>
+              <a href="#downloads" class="btn btn--primary" style="width:100%" data-i18n="price_cta">Baixar gratuitamente</a>
+            </div>
+
+            <div class="price-card">
+              <span class="pill pill--muted" data-i18n="price_soon">Em breve</span>
+              <h3>Milo Pro</h3>
+              <div class="price-card__value">$2.99 <span data-i18n="price_mo">/ mês</span></div>
+              <ul>
+                <li data-i18n="pro1">Tudo do Milo Free</li>
+                <li data-i18n="pro2">Cloud Sync criptografado entre dispositivos</li>
+                <li data-i18n="pro3">Workspaces compartilhados para equipes</li>
+                <li data-i18n="pro4">Busca unificada & resumos com IA</li>
+                <li data-i18n="pro5">Suporte prioritário</li>
+              </ul>
+              <form class="waitlist-form" id="waitlist-form">
+                <input type="email" placeholder="you@email.com" required />
+                <button type="submit" class="btn btn--secondary" data-i18n="waitlist_btn">Avisar no lançamento</button>
+              </form>
+              <p class="waitlist-msg" id="waitlist-msg"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="downloads">
+        <div class="container" style="text-align:center">
+          <h2 class="section__title" data-i18n="dl_title">Baixe o Milo para seu sistema</h2>
+          <p class="section__subtitle" id="dl-subtitle" data-i18n="dl_sub">
+            Instalação rápida, leve e sem cadastro obrigatório.
+          </p>
+          <div class="download-cards">
+            <a class="dl-card" id="dl-mac" href="../release/Milo-0.1.0-arm64.dmg">
+              <strong>macOS (Apple Silicon)</strong>
+              <span>Milo .dmg</span>
+            </a>
+            <a class="dl-card" id="dl-win" href="#downloads">
+              <strong>Windows (64-bit)</strong>
+              <span>Milo Setup .exe</span>
+            </a>
+            <a class="dl-card" id="dl-linux" href="#downloads">
+              <strong>Linux</strong>
+              <span>.AppImage / .deb</span>
+            </a>
+          </div>
+          <p class="mac-note" data-i18n="mac_note">
+            Dica no macOS (versão inicial): na primeira abertura, clique com o botão direito no ícone do Milo em Aplicativos e escolha "Abrir".
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 Milo (meetmilo.com).</span>
+        <span data-i18n="footer_right">Privacidade em primeiro lugar • Local-first</span>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
