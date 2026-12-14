@@ -312,11 +312,85 @@ async function hydrateGitHubReleaseDownloads() {
   }
 }
 
+const POSTHOG_KEY = 'phc_mkx3hdC2PKdkPTPqhEiTqzqCwo9at4o2VptBVdipGB2W';
+const POSTHOG_HOST = 'https://us.i.posthog.com';
+
+function getLandingVisitorId() {
+  try {
+    let id = window.localStorage.getItem('milo_landing_vid');
+    if (!id) {
+      id = 'web_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      window.localStorage.setItem('milo_landing_vid', id);
+    }
+    return id;
+  } catch {
+    return 'web_anon_' + Math.random().toString(36).slice(2, 10);
+  }
+}
+
+function detectVisitorOs() {
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.includes('mac')) return 'macos';
+  if (ua.includes('win')) return 'windows';
+  if (ua.includes('linux')) return 'linux';
+  if (ua.includes('iphone') || ua.includes('ipad')) return 'ios';
+  if (ua.includes('android')) return 'android';
+  return 'other';
+}
+
+function trackLandingEvent(event, extraProps) {
+  try {
+    const payload = {
+      api_key: POSTHOG_KEY,
+      event,
+      distinct_id: getLandingVisitorId(),
+      timestamp: new Date().toISOString(),
+      properties: {
+        $lib: 'milo-landing',
+        $current_url: window.location.href,
+        $referrer: document.referrer || 'direct',
+        lang: currentLang,
+        os: detectVisitorOs(),
+        $process_person_profile: false,
+        ...(extraProps || {})
+      }
+    };
+    void fetch(`${POSTHOG_HOST}/capture/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(() => {});
+  } catch {
+    // Analytics must never block page interaction
+  }
+}
+
+function bindDownloadTracking() {
+  const map = [
+    ['primary-download-btn', 'hero_primary'],
+    ['dl-mac', 'macos'],
+    ['dl-win', 'windows'],
+    ['dl-linux', 'linux']
+  ];
+  for (const [id, target] of map) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.addEventListener('click', () => {
+      trackLandingEvent('landing_download_click', {
+        target,
+        href: el.getAttribute('href') || ''
+      });
+    });
+  }
+}
+
 const waitlistForm = document.getElementById('waitlist-form');
 const waitlistMsg = document.getElementById('waitlist-msg');
 if (waitlistForm && waitlistMsg) {
   waitlistForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    trackLandingEvent('landing_waitlist_submit');
     waitlistMsg.textContent = TRANSLATIONS[currentLang].waitlist_ok;
     waitlistForm.reset();
   });
@@ -324,4 +398,6 @@ if (waitlistForm && waitlistMsg) {
 
 applyLanguage(currentLang);
 renderApp('whatsapp');
+bindDownloadTracking();
+trackLandingEvent('landing_pageview');
 void hydrateGitHubReleaseDownloads();
