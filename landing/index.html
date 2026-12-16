@@ -6,8 +6,19 @@
     <title>Meet Milo — All your messaging apps in one fast, free desktop hub</title>
     <meta
       name="description"
-      content="Meet Milo: WhatsApp, Slack, Discord, Gmail, Telegram, and Notion in one lightweight desktop app. Unlimited services, RAM saver, Split View, and 100% free."
+      content="Meet Milo: WhatsApp, Slack, Discord, Gmail, Instagram DM, Telegram, and Notion in one lightweight desktop app. Unlimited services, Privacy Blur, RAM saver, Split View, and 100% free."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Meet Milo — All your messaging apps in one fast, free desktop hub" />
+    <meta
+      property="og:description"
+      content="Unlimited isolated sessions for WhatsApp, Slack, Gmail, Discord & Instagram DM. Split View, Privacy Blur (⌘⇧B), RAM monitor & 1-click Franz migration. 100% free for local use."
+    />
+    <meta property="og:image" content="https://siegdev.github.io/milo/assets/milo-en-split-view.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meet Milo — Free, lightweight alternative to Franz" />
+    <meta name="twitter:description" content="WhatsApp, Slack, Gmail, Discord & Instagram DM in one fast desktop app. Split View, Privacy Blur & RAM saver." />
+    <meta name="twitter:image" content="https://siegdev.github.io/milo/assets/milo-en-split-view.jpg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -78,57 +89,47 @@
             v0.1.0 • Local-first (seus dados nunca saem do seu computador) • Sem precisar criar conta
           </p>
 
-          <!-- Interactive App Preview Mockup -->
-          <div class="mockup" aria-label="Milo interactive preview">
-            <div class="mockup__bar">
-              <div class="mockup__dots">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="mockup__title" id="mockup-title">WhatsApp Trabalho — Milo</div>
-              <button type="button" class="mockup__split-btn" id="mockup-split-toggle" data-i18n="mockup_split">
-                Tela dividida
+          <!-- Smart Mobile Visitor Card (auto-shown on iOS / Android) -->
+          <div class="mobile-banner" id="mobile-banner" hidden>
+            <div class="mobile-banner__text">
+              <strong data-i18n="mob_title">Você está no celular — o Milo é um app desktop (Mac, Windows e Linux)</strong>
+              <span data-i18n="mob_sub">Salve o link agora para baixar em 1 clique quando estiver no computador:</span>
+            </div>
+            <div class="mobile-banner__actions">
+              <button type="button" class="btn btn--primary btn--sm" id="mobile-copy-btn" data-i18n="mob_copy">
+                Copiar link para o PC
+              </button>
+              <a class="btn btn--secondary btn--sm" id="mobile-email-btn" href="mailto:?subject=Milo%20Desktop%20App&body=Baixar%20Milo%20no%20computador%3A%20https%3A%2F%2Fsiegdev.github.io%2Fmilo%2F" data-i18n="mob_email">
+                Enviar pro meu e-mail
+              </a>
+            </div>
+          </div>
+
+          <!-- Real Retina 2x Interactive Product Showcase -->
+          <div class="showcase" aria-label="Milo real desktop showcase">
+            <div class="showcase__tabs">
+              <button type="button" class="showcase__tab showcase__tab--active" data-view="split" data-i18n="tab_split">
+                Tela Dividida (WhatsApp + Slack)
+              </button>
+              <button type="button" class="showcase__tab" data-view="blur" data-i18n="tab_blur">
+                Modo Privacidade Blur (⌘⇧B)
+              </button>
+              <button type="button" class="showcase__tab" data-view="switcher" data-i18n="tab_switcher">
+                Quick Switcher (⌘K)
               </button>
             </div>
-            <div class="mockup__body">
-              <aside class="mockup__rail">
-                <button type="button" class="m-icon m-icon--active" data-app="whatsapp" style="background:#25D366" title="WhatsApp">
-                  WA
-                  <span class="m-badge">3</span>
-                </button>
-                <button type="button" class="m-icon" data-app="slack" style="background:#2B1530" title="Slack">
-                  SL
-                  <span class="m-dot"></span>
-                </button>
-                <button type="button" class="m-icon" data-app="gmail" style="background:#EA4335" title="Gmail">
-                  GM
-                  <span class="m-badge">8</span>
-                </button>
-                <button type="button" class="m-icon" data-app="discord" style="background:#5865F2" title="Discord">
-                  DC
-                </button>
-                <button type="button" class="m-icon m-icon--hibernated" data-app="notion" style="background:#1F1F23" title="Notion">
-                  NT
-                </button>
-              </aside>
-              <div class="mockup__stage" id="mockup-stage">
-                <div class="mockup__pane" id="mockup-main-pane">
-                  <div class="chat-header">
-                    <strong id="pane-app-name">WhatsApp Trabalho</strong>
-                    <span class="chat-tag" data-i18n="mockup_tag">Sessão isolada • Ativo</span>
-                  </div>
-                  <div class="chat-list" id="pane-messages"></div>
-                </div>
-                <div class="mockup__pane mockup__pane--split" id="mockup-split-pane" hidden>
-                  <div class="chat-header">
-                    <strong>Slack — #product</strong>
-                    <span class="chat-tag" data-i18n="mockup_split_tag">Lado a lado</span>
-                  </div>
-                  <div class="chat-list">
-                    <div class="chat-msg"><strong>Ana:</strong> New Milo build is live! 🚀</div>
-                    <div class="chat-msg"><strong>Lucas:</strong> Migrated all my Franz apps in 1 click!</div>
-                    <div class="chat-msg"><strong>Mariana:</strong> Smart hibernation cut RAM usage in half.</div>
-                  </div>
-                </div>
+            <div class="showcase__frame" id="showcase-frame">
+              <img
+                id="showcase-img"
+                src="./assets/milo-pt-split-view.jpg"
+                alt="Milo desktop app showing WhatsApp and Slack in Split View"
+                loading="eager"
+              />
+              <div class="showcase__blur-overlay" id="showcase-blur-overlay" hidden>
+                <div class="showcase__blur-zone" title="Passe o mouse para revelar"></div>
+                <span class="showcase__blur-pill" data-i18n="blur_hint">
+                  Modo Privacidade ativo — passe o mouse sobre a tela para revelar
+                </span>
               </div>
             </div>
           </div>
@@ -160,8 +161,8 @@
               <p data-i18n="f4_d">Insira textos prontos (/pix, /meeting) em 1 clique e crie lembretes de follow-up com notificação nativa.</p>
             </article>
             <article class="card">
-              <h3 data-i18n="f5_t">Foco, Pomodoro & Bloqueio PIN</h3>
-              <p data-i18n="f5_d">Timer Pomodoro integrado, agendamento de silêncio fora do expediente e proteção instantânea por PIN.</p>
+              <h3 data-i18n="f5_t">Modo Privacidade (Blur ⌘⇧B) & PIN</h3>
+              <p data-i18n="f5_d">Borre conversas, nomes e imagens no escritório (revela ao passar o mouse), oculte prévias nas notificações e proteja com PIN.</p>
             </article>
             <article class="card">
               <h3 data-i18n="f6_t">Migração do Franz em 1 clique</h3>
@@ -267,6 +268,29 @@
         </div>
       </section>
 
+      <section class="section" id="privacidade">
+        <div class="container">
+          <h2 class="section__title" data-i18n="sec_title">Privacidade e segurança local-first</h2>
+          <p class="section__subtitle" data-i18n="sec_sub">
+            Construído para quem usa contas pessoais e de trabalho com total tranquilidade.
+          </p>
+          <div class="grid-3">
+            <article class="card card--trust">
+              <h3 data-i18n="t1_t">Zero servidores no meio</h3>
+              <p data-i18n="t1_d">O Milo conecta direto nos servidores oficiais do WhatsApp, Slack, Gmail e Discord. Nenhuma mensagem ou credencial passa por nós.</p>
+            </article>
+            <article class="card card--trust">
+              <h3 data-i18n="t2_t">Partições Chromium isoladas</h3>
+              <p data-i18n="t2_d">Cada conta roda em seu próprio armazenamento local isolado — seus cookies ficam apenas no disco do seu computador.</p>
+            </article>
+            <article class="card card--trust">
+              <h3 data-i18n="t3_t">Seguro para o escritório e reuniões</h3>
+              <p data-i18n="t3_d">Ative o Modo Blur (⌘⇧B) para borrar mensagens na tela, Modo Privacidade nas notificações e bloqueio por PIN em 1 atalho.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="section section--alt" id="downloads">
         <div class="container" style="text-align:center">
           <h2 class="section__title" data-i18n="dl_title">Baixe o Milo para seu sistema</h2>
@@ -274,21 +298,25 @@
             Instalação rápida, leve e sem cadastro obrigatório.
           </p>
           <div class="download-cards">
-            <a class="dl-card" id="dl-mac" href="../release/Milo-0.1.0-arm64.dmg">
+            <a class="dl-card" id="dl-mac" href="https://github.com/siegdev/milo/releases/latest">
               <strong>macOS (Apple Silicon)</strong>
-              <span>Milo .dmg</span>
+              <span>M1 / M2 / M3 / M4 (.dmg)</span>
             </a>
-            <a class="dl-card" id="dl-win" href="#downloads">
+            <a class="dl-card" id="dl-mac-intel" href="https://github.com/siegdev/milo/releases/latest">
+              <strong>macOS (Intel)</strong>
+              <span>x64 (.dmg)</span>
+            </a>
+            <a class="dl-card" id="dl-win" href="https://github.com/siegdev/milo/releases/latest">
               <strong>Windows (64-bit)</strong>
-              <span>Milo Setup .exe</span>
+              <span>Milo Setup (.exe)</span>
             </a>
-            <a class="dl-card" id="dl-linux" href="#downloads">
+            <a class="dl-card" id="dl-linux" href="https://github.com/siegdev/milo/releases/latest">
               <strong>Linux</strong>
               <span>.AppImage / .deb</span>
             </a>
           </div>
           <p class="mac-note" data-i18n="mac_note">
-            Dica no macOS (versão inicial): na primeira abertura, clique com o botão direito no ícone do Milo em Aplicativos e escolha "Abrir".
+            Dica no macOS (v0.1.0): na primeira abertura, clique com o botão direito no ícone do Milo em Aplicativos e escolha "Abrir".
           </p>
         </div>
       </section>

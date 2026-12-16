@@ -611,3 +611,145 @@ a {
   font-size: 12.5px;
   color: var(--text-muted);
 }
+
+/* Real Retina 2x Hero Showcase */
+.showcase {
+  width: 100%;
+  max-width: 980px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.showcase__tabs {
+  display: inline-flex;
+  align-self: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.showcase__tab {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.showcase__tab:hover {
+  color: var(--text);
+}
+
+.showcase__tab--active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.showcase__frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: #0c0f16;
+}
+
+.showcase__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.showcase__blur-overlay {
+  position: absolute;
+  inset: 6% 0 0 5.5%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 18px;
+  pointer-events: auto;
+}
+
+.showcase__blur-zone {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(12, 15, 22, 0.08);
+  transition: backdrop-filter 0.2s ease, opacity 0.2s ease;
+}
+
+.showcase__blur-overlay:hover .showcase__blur-zone {
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+}
+
+.showcase__blur-pill {
+  position: relative;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 19, 29, 0.9);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  color: #e0e7ff;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* Smart Mobile Visitor Card */
+.mobile-banner {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.mobile-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-banner__text strong {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.mobile-banner__text span {
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.mobile-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card--trust {
+  border-color: rgba(52, 211, 153, 0.22);
+}
+
+.download-cards {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}

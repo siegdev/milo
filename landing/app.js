@@ -27,10 +27,27 @@ const TRANSLATIONS = {
     f3_d: 'Acompanhe WhatsApp e Slack ou Gmail e Notion lado a lado na mesma janela ajustando a divisória.',
     f4_t: 'Respostas Rápidas & Lembretes',
     f4_d: 'Insira textos prontos (/pix, /reuniao) em 1 clique e crie lembretes de follow-up com notificação nativa.',
-    f5_t: 'Foco, Pomodoro & Bloqueio PIN',
-    f5_d: 'Timer Pomodoro integrado, agendamento de silêncio fora do expediente e proteção instantânea por PIN.',
+    f5_t: 'Modo Privacidade (Blur ⌘⇧B) & PIN',
+    f5_d: 'Borre conversas, nomes e imagens no escritório (revela ao passar o mouse), oculte prévias nas notificações e proteja com PIN.',
     f6_t: 'Migração do Franz em 1 clique',
     f6_d: 'O Milo detecta automaticamente sua instalação local do Franz, Ferdium ou Rambox e traz seus apps sem esforço.',
+    mob_title: 'Você está no celular — o Milo é um app desktop (Mac, Windows e Linux)',
+    mob_sub: 'Salve o link agora para baixar em 1 clique quando estiver no computador:',
+    mob_copy: 'Copiar link para o PC',
+    mob_copied: 'Link copiado! ✓',
+    mob_email: 'Enviar pro meu e-mail',
+    tab_split: 'Tela Dividida (WhatsApp + Slack)',
+    tab_blur: 'Modo Privacidade Blur (⌘⇧B)',
+    tab_switcher: 'Quick Switcher (⌘K)',
+    blur_hint: 'Modo Privacidade ativo — passe o mouse sobre a tela para revelar',
+    sec_title: 'Privacidade e segurança local-first',
+    sec_sub: 'Construído para quem usa contas pessoais e de trabalho com total tranquilidade.',
+    t1_t: 'Zero servidores no meio',
+    t1_d: 'O Milo conecta direto nos servidores oficiais do WhatsApp, Slack, Gmail e Discord. Nenhuma mensagem ou credencial passa por nós.',
+    t2_t: 'Partições Chromium isoladas',
+    t2_d: 'Cada conta roda em seu próprio armazenamento local isolado — seus cookies ficam apenas no disco do seu computador.',
+    t3_t: 'Seguro para o escritório e reuniões',
+    t3_d: 'Ative o Modo Blur (⌘⇧B) para borrar mensagens na tela, Modo Privacidade nas notificações e bloqueio por PIN em 1 atalho.',
     cmp_title: 'Por que migrar do Franz para o Milo?',
     cmp_sub: 'Construímos o Milo para entregar mais velocidade, menos consumo de memória e preço justo no mundo todo.',
     cmp_col1: 'Recurso',
@@ -102,10 +119,27 @@ const TRANSLATIONS = {
     f3_d: 'Keep WhatsApp and Slack or Gmail and Notion open side-by-side with a draggable divider.',
     f4_t: 'Quick Snippets & Reminders',
     f4_d: 'Insert reusable replies in 1 click and schedule follow-up reminders with native desktop notifications.',
-    f5_t: 'Focus Timer, Quiet Hours & PIN Lock',
-    f5_d: 'Built-in Pomodoro timer, after-hours Do Not Disturb schedule, and instant PIN lock.',
+    f5_t: 'Privacy Blur Mode (⌘⇧B) & PIN Lock',
+    f5_d: 'Blur chats, contact names, and media at the office (hover to reveal), hide notification previews, and lock with a PIN.',
     f6_t: '1-Click Franz / Ferdium Migration',
     f6_d: 'Milo automatically detects your local Franz, Ferdium, or Rambox setup and migrates your apps cleanly.',
+    mob_title: "You're on mobile — Milo is a desktop app (Mac, Windows & Linux)",
+    mob_sub: 'Save the link now to download in 1 click when you are back at your computer:',
+    mob_copy: 'Copy link for desktop',
+    mob_copied: 'Link copied! ✓',
+    mob_email: 'Email link to myself',
+    tab_split: 'Split View (WhatsApp + Slack)',
+    tab_blur: 'Privacy Blur Mode (⌘⇧B)',
+    tab_switcher: 'Quick Switcher (⌘K)',
+    blur_hint: 'Privacy Blur active — hover over the screen to reveal',
+    sec_title: 'Local-first privacy & security',
+    sec_sub: 'Built so you can run personal and work accounts with complete peace of mind.',
+    t1_t: 'Zero servers in the middle',
+    t1_d: 'Milo connects directly to official WhatsApp, Slack, Gmail, and Discord servers. Your messages and credentials never touch our servers.',
+    t2_t: 'Isolated Chromium partitions',
+    t2_d: 'Every account runs in its own isolated local storage partition — cookies stay strictly on your machine.',
+    t3_t: 'Office & screen-share ready',
+    t3_d: 'Toggle Privacy Blur (⌘⇧B) to blur messages on screen, hide notification text during calls, or lock Milo with a PIN.',
     cmp_title: 'Why switch from Franz to Milo?',
     cmp_sub: 'Built to be faster, lighter on memory, and fair for users worldwide.',
     cmp_col1: 'Feature',
@@ -169,11 +203,17 @@ function applyLanguage(lang) {
   const primaryBtn = document.getElementById('primary-download-btn');
   if (primaryBtn) {
     const ua = navigator.userAgent.toLowerCase();
-    if (ua.includes('mac')) primaryBtn.textContent = dict.dl_mac_cta;
-    else if (ua.includes('win')) primaryBtn.textContent = dict.dl_win_cta;
-    else if (ua.includes('linux')) primaryBtn.textContent = dict.dl_linux_cta;
-    else primaryBtn.textContent = dict.dl_default_cta;
+    if (ua.includes('mac') && !ua.includes('iphone') && !ua.includes('ipad')) {
+      primaryBtn.textContent = dict.dl_mac_cta;
+    } else if (ua.includes('win')) {
+      primaryBtn.textContent = dict.dl_win_cta;
+    } else if (ua.includes('linux') && !ua.includes('android')) {
+      primaryBtn.textContent = dict.dl_linux_cta;
+    } else {
+      primaryBtn.textContent = dict.dl_default_cta;
+    }
   }
+  renderShowcase();
 }
 
 const langToggle = document.getElementById('lang-toggle');
@@ -183,89 +223,39 @@ if (langToggle) {
   });
 }
 
-// Interactive mockup
-const APPS = {
-  whatsapp: {
-    title: 'WhatsApp — Milo',
-    name: 'WhatsApp Work',
-    messages: [
-      '<strong>Client — Web Project:</strong> Can you send over the proposal link?',
-      '<strong>You:</strong> Just sent it! Everything is live.',
-      '<strong>Finance:</strong> Invoice sent via email.'
-    ]
-  },
-  slack: {
-    title: 'Slack — #product — Milo',
-    name: 'Slack — #product',
-    messages: [
-      '<strong>Ana:</strong> Shipped Milo v0.1 with Split View & Electron 45!',
-      '<strong>Lucas:</strong> Running 2 WhatsApps + Slack + Gmail with half the RAM.',
-      '<strong>Mariana:</strong> Love the PIN lock and Quick Snippets.'
-    ]
-  },
-  gmail: {
-    title: 'Gmail — Inbox — Milo',
-    name: 'Gmail (8 unread)',
-    messages: [
-      '<strong>Stripe:</strong> Your weekly revenue report is ready.',
-      '<strong>GitHub:</strong> [milo] Release v0.1.0 published.',
-      '<strong>Design Team:</strong> New Milo icon approved!'
-    ]
-  },
-  discord: {
-    title: 'Discord — Milo Community',
-    name: 'Discord — Community',
-    messages: [
-      '<strong>@dev_user:</strong> Finally a fast, free alternative to Franz!',
-      '<strong>@carla:</strong> Auto-hibernation saved my MacBook Air battery.',
-      '<strong>@rafa:</strong> ⌘K quick switcher is addictive.'
-    ]
-  },
-  notion: {
-    title: 'Notion — Roadmap — Milo',
-    name: 'Notion (woken in 1 click)',
-    messages: [
-      '<strong>v0.1 Launch:</strong> ✅ Isolated sessions, Split View, Snippets, RAM Monitor & PIN Lock.',
-      '<strong>Next up:</strong> Encrypted Cloud Sync for Milo Pro.'
-    ]
-  }
-};
+// Real Retina 2x Interactive Showcase
+let activeShowcaseView = 'split';
 
-function renderApp(appKey) {
-  const data = APPS[appKey] || APPS.whatsapp;
-  const titleEl = document.getElementById('mockup-title');
-  const nameEl = document.getElementById('pane-app-name');
-  const listEl = document.getElementById('pane-messages');
-  if (titleEl) titleEl.textContent = data.title;
-  if (nameEl) nameEl.textContent = data.name;
-  if (listEl) {
-    listEl.innerHTML = data.messages.map((m) => `<div class="chat-msg">${m}</div>`).join('');
+function renderShowcase() {
+  const img = document.getElementById('showcase-img');
+  const blurOverlay = document.getElementById('showcase-blur-overlay');
+  if (!img) return;
+
+  if (activeShowcaseView === 'switcher') {
+    img.setAttribute('src', './assets/milo-quick-switcher.jpg');
+    if (blurOverlay) blurOverlay.setAttribute('hidden', '');
+    return;
+  }
+
+  img.setAttribute(
+    'src',
+    currentLang === 'pt' ? './assets/milo-pt-split-view.jpg' : './assets/milo-en-split-view.jpg'
+  );
+  if (blurOverlay) {
+    if (activeShowcaseView === 'blur') blurOverlay.removeAttribute('hidden');
+    else blurOverlay.setAttribute('hidden', '');
   }
 }
 
-document.querySelectorAll('.m-icon').forEach((btn) => {
+document.querySelectorAll('.showcase__tab').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.m-icon').forEach((b) => b.classList.remove('m-icon--active'));
-    btn.classList.add('m-icon--active');
-    btn.classList.remove('m-icon--hibernated');
-    renderApp(btn.dataset.app);
+    document.querySelectorAll('.showcase__tab').forEach((b) => b.classList.remove('showcase__tab--active'));
+    btn.classList.add('showcase__tab--active');
+    activeShowcaseView = btn.dataset.view || 'split';
+    renderShowcase();
+    trackLandingEvent('landing_showcase_tab', { view: activeShowcaseView });
   });
 });
-
-const splitBtn = document.getElementById('mockup-split-toggle');
-const splitPane = document.getElementById('mockup-split-pane');
-if (splitBtn && splitPane) {
-  splitBtn.addEventListener('click', () => {
-    const isHidden = splitPane.hasAttribute('hidden');
-    if (isHidden) {
-      splitPane.removeAttribute('hidden');
-      splitBtn.classList.add('active');
-    } else {
-      splitPane.setAttribute('hidden', '');
-      splitBtn.classList.remove('active');
-    }
-  });
-}
 
 // Auto-wire GitHub Release download URLs when GITHUB_REPO is configured
 async function hydrateGitHubReleaseDownloads() {
@@ -273,6 +263,7 @@ async function hydrateGitHubReleaseDownloads() {
   try {
     const releasesFallback = `https://github.com/${GITHUB_REPO}/releases/latest`;
     const macEl = document.getElementById('dl-mac');
+    const macIntelEl = document.getElementById('dl-mac-intel');
     const winEl = document.getElementById('dl-win');
     const linuxEl = document.getElementById('dl-linux');
     const primaryBtn = document.getElementById('primary-download-btn');
@@ -280,6 +271,7 @@ async function hydrateGitHubReleaseDownloads() {
     const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
     if (!res.ok) {
       if (macEl) macEl.setAttribute('href', releasesFallback);
+      if (macIntelEl) macIntelEl.setAttribute('href', releasesFallback);
       if (winEl) winEl.setAttribute('href', releasesFallback);
       if (linuxEl) linuxEl.setAttribute('href', releasesFallback);
       if (primaryBtn) primaryBtn.setAttribute('href', releasesFallback);
@@ -288,24 +280,33 @@ async function hydrateGitHubReleaseDownloads() {
     const release = await res.json();
     const assets = Array.isArray(release.assets) ? release.assets : [];
 
-    const macAsset =
+    const macArmAsset =
       assets.find((a) => /arm64\.dmg$/i.test(a.name)) ||
       assets.find((a) => /\.dmg$/i.test(a.name));
+    const macIntelAsset =
+      assets.find((a) => /\.dmg$/i.test(a.name) && !/arm64/i.test(a.name)) || macArmAsset;
     const winAsset = assets.find((a) => /\.exe$/i.test(a.name));
     const linuxAsset =
       assets.find((a) => /\.AppImage$/i.test(a.name)) ||
       assets.find((a) => /\.deb$/i.test(a.name));
 
-    if (macEl) macEl.setAttribute('href', macAsset ? macAsset.browser_download_url : releasesFallback);
+    if (macEl) macEl.setAttribute('href', macArmAsset ? macArmAsset.browser_download_url : releasesFallback);
+    if (macIntelEl) macIntelEl.setAttribute('href', macIntelAsset ? macIntelAsset.browser_download_url : releasesFallback);
     if (winEl) winEl.setAttribute('href', winAsset ? winAsset.browser_download_url : releasesFallback);
     if (linuxEl) linuxEl.setAttribute('href', linuxAsset ? linuxAsset.browser_download_url : releasesFallback);
 
     if (primaryBtn) {
       const ua = navigator.userAgent.toLowerCase();
-      if (ua.includes('mac') && macAsset) primaryBtn.setAttribute('href', macAsset.browser_download_url);
-      else if (ua.includes('win') && winAsset) primaryBtn.setAttribute('href', winAsset.browser_download_url);
-      else if (ua.includes('linux') && linuxAsset) primaryBtn.setAttribute('href', linuxAsset.browser_download_url);
-      else primaryBtn.setAttribute('href', releasesFallback);
+      const isMobile = /iphone|ipad|ipod|android/.test(ua);
+      if (!isMobile && ua.includes('mac') && macArmAsset) {
+        primaryBtn.setAttribute('href', macArmAsset.browser_download_url);
+      } else if (!isMobile && ua.includes('win') && winAsset) {
+        primaryBtn.setAttribute('href', winAsset.browser_download_url);
+      } else if (!isMobile && ua.includes('linux') && linuxAsset) {
+        primaryBtn.setAttribute('href', linuxAsset.browser_download_url);
+      } else {
+        primaryBtn.setAttribute('href', releasesFallback);
+      }
     }
   } catch {
     // Keep default fallback links
@@ -369,7 +370,8 @@ function trackLandingEvent(event, extraProps) {
 function bindDownloadTracking() {
   const map = [
     ['primary-download-btn', 'hero_primary'],
-    ['dl-mac', 'macos'],
+    ['dl-mac', 'macos_arm64'],
+    ['dl-mac-intel', 'macos_x64'],
     ['dl-win', 'windows'],
     ['dl-linux', 'linux']
   ];
@@ -381,6 +383,32 @@ function bindDownloadTracking() {
         target,
         href: el.getAttribute('href') || ''
       });
+    });
+  }
+}
+
+function setupMobileHelper() {
+  const os = detectVisitorOs();
+  const banner = document.getElementById('mobile-banner');
+  if (banner && (os === 'ios' || os === 'android')) {
+    banner.removeAttribute('hidden');
+  }
+  const copyBtn = document.getElementById('mobile-copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS.en).mob_copied;
+        trackLandingEvent('landing_mobile_copy_link');
+      } catch {
+        // Fallback ignore
+      }
+    });
+  }
+  const emailBtn = document.getElementById('mobile-email-btn');
+  if (emailBtn) {
+    emailBtn.addEventListener('click', () => {
+      trackLandingEvent('landing_mobile_email_link');
     });
   }
 }
@@ -397,7 +425,7 @@ if (waitlistForm && waitlistMsg) {
 }
 
 applyLanguage(currentLang);
-renderApp('whatsapp');
+setupMobileHelper();
 bindDownloadTracking();
 trackLandingEvent('landing_pageview');
 void hydrateGitHubReleaseDownloads();
