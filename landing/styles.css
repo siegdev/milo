@@ -612,6 +612,11 @@ a {
   color: var(--text-muted);
 }
 
+.mac-note--verified {
+  color: #34d399;
+  font-weight: 600;
+}
+
 /* Real Retina 2x Hero Showcase */
 .showcase {
   width: 100%;

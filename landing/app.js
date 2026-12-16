@@ -14,6 +14,7 @@ const TRANSLATIONS = {
     hero_subtitle:
       'Conecte múltiplas contas de WhatsApp, Slack, Discord, Gmail, Telegram e Notion em sessões isoladas — com migração automática do Franz, Tela Dividida, Snippets e economia inteligente de RAM.',
     hero_compare: 'Comparar com o Franz',
+    hero_meta: 'v0.1.1 • Assinado e notarizado pela Apple (macOS) • Local-first • Sem precisar criar conta',
     mockup_split: 'Tela dividida',
     mockup_tag: 'Sessão isolada • Ativo',
     mockup_split_tag: 'Lado a lado',
@@ -87,7 +88,7 @@ const TRANSLATIONS = {
     dl_title: 'Baixe o Milo para seu sistema',
     dl_sub: 'Instalação rápida, leve e sem cadastro obrigatório.',
     mac_note:
-      'Dica no macOS (versão inicial): na primeira abertura, clique com o botão direito no ícone do Milo em Aplicativos e escolha "Abrir".',
+      '✓ macOS oficialmente assinado e notarizado pela Apple (Gatekeeper aprovado — abre direto sem avisos).',
     footer_right: 'Privacidade em primeiro lugar • Local-first',
     dl_mac_cta: 'Baixar Milo grátis para macOS',
     dl_win_cta: 'Baixar Milo grátis para Windows',
@@ -106,6 +107,7 @@ const TRANSLATIONS = {
     hero_subtitle:
       'Run multiple WhatsApp, Slack, Discord, Gmail, Telegram, and Notion accounts in isolated sessions — with 1-click Franz migration, Split View, Snippets, and smart RAM hibernation.',
     hero_compare: 'Compare with Franz',
+    hero_meta: 'v0.1.1 • Signed & notarized by Apple (macOS) • Local-first • No account required',
     mockup_split: 'Split View',
     mockup_tag: 'Isolated session • Active',
     mockup_split_tag: 'Side by side',
@@ -179,7 +181,7 @@ const TRANSLATIONS = {
     dl_title: 'Download Milo for your OS',
     dl_sub: 'Fast, lightweight install. No sign-up required.',
     mac_note:
-      'macOS early-release tip: on first open, right-click Milo in Applications and choose "Open".',
+      '✓ Officially Developer ID signed & notarized by Apple for macOS (opens directly with zero Gatekeeper warnings).',
     footer_right: 'Privacy-first • Local-first',
     dl_mac_cta: 'Download Milo free for macOS',
     dl_win_cta: 'Download Milo free for Windows',
