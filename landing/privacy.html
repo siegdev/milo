@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Milo</title>
+    <meta
+      name="description"
+      content="Milo Privacy Policy — Local-first desktop workspace hub for macOS, Windows, and Linux."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .legal-wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 56px 24px 88px;
+      }
+      .legal-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #93c5fd;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .legal-back:hover {
+        text-decoration: underline;
+      }
+      .legal-card {
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 20px;
+        padding: 36px 32px;
+      }
+      .legal-card h1 {
+        font-size: 32px;
+        margin: 0 0 8px;
+      }
+      .legal-updated {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+      .legal-card h2 {
+        font-size: 19px;
+        margin: 28px 0 10px;
+        color: #f8fafc;
+      }
+      .legal-card p,
+      .legal-card li {
+        color: #cbd5e1;
+        line-height: 1.68;
+        font-size: 15px;
+      }
+      .legal-card ul {
+        padding-left: 20px;
+        margin: 8px 0 16px;
+      }
+      .legal-card a {
+        color: #93c5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="legal-wrap">
+      <a class="legal-back" href="./">← Back to Milo</a>
+      <article class="legal-card">
+        <h1>Privacy Policy</h1>
+        <p class="legal-updated">Effective Date: December 16, 2026</p>
+
+        <p>
+          Milo is designed as a <strong>local-first</strong> desktop workspace hub. You do not need to create an
+          account to use Milo, and your workspace configuration, sessions, notes, and messages stay on your own device.
+        </p>
+
+        <h2>1. Data Stored Locally on Your Device</h2>
+        <ul>
+          <li>
+            <strong>App configuration:</strong> Your list of added web apps, workspaces, snippets, quick notes,
+            reminders, privacy settings, and optional PIN lock hash are stored locally on your machine.
+          </li>
+          <li>
+            <strong>Isolated app sessions:</strong> Each connected service runs in an isolated local session container.
+            Cookies, tokens, and cached data remain on your device and are never transmitted to Milo servers.
+          </li>
+          <li>
+            <strong>No access to your messages or passwords:</strong> Milo does not read, log, or collect your
+            messages, emails, contacts, or login credentials for any third-party service.
+          </li>
+        </ul>
+
+        <h2>2. Third-Party Web Services</h2>
+        <p>
+          When you sign in to third-party services inside Milo (such as WhatsApp Web, Slack, Gmail, Discord, Telegram,
+          or others), your computer connects directly to those providers. Your use of those services is governed by
+          their respective privacy policies.
+        </p>
+
+        <h2>3. Anonymous Product Analytics (Opt-Out)</h2>
+        <p>
+          To understand basic adoption and improve stability, Milo sends lightweight, anonymous usage events to
+          <strong>PostHog</strong> (US cloud):
+        </p>
+        <ul>
+          <li>Randomly generated anonymous installation ID (not linked to your name, email, or Apple ID)</li>
+          <li>App version, operating system, and architecture (e.g., macOS arm64)</li>
+          <li>High-level feature counters (e.g., app opened, service added, split view or privacy blur toggled)</li>
+        </ul>
+        <p>
+          We never collect message contents, service URLs, account usernames, or personal identifiers. You can disable
+          anonymous analytics at any time inside Milo under <strong>Settings → Anonymous Telemetry</strong>.
+        </p>
+
+        <h2>4. Camera, Microphone &amp; Files</h2>
+        <p>
+          Milo requests macOS camera, microphone, or file-picker permissions only when you explicitly start a call,
+          record audio, attach a file, or import a workspace backup. Media streams go directly between your computer
+          and the web service you are using.
+        </p>
+
+        <h2>5. Contact &amp; Support</h2>
+        <p>
+          If you have any questions about this Privacy Policy or need support, please open an issue at
+          <a href="https://github.com/siegdev/milo/issues" target="_blank" rel="noopener noreferrer"
+            >github.com/siegdev/milo/issues</a
+          >
+          or reach out via <a href="mailto:julio.sieg@gmail.com">julio.sieg@gmail.com</a>.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
