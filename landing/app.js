@@ -14,7 +14,7 @@ const TRANSLATIONS = {
     hero_subtitle:
       'Conecte múltiplas contas de WhatsApp, Slack, Discord, Gmail, Telegram e Notion em sessões isoladas — com migração automática do Franz, Tela Dividida, Snippets e economia inteligente de RAM.',
     hero_compare: 'Comparar com o Franz',
-    hero_meta: 'v0.1.1 • Assinado e notarizado pela Apple (macOS) • Local-first • Sem precisar criar conta',
+    hero_meta: 'v0.1.2 • Assinado e notarizado pela Apple (macOS) • Local-first • Sem precisar criar conta',
     mockup_split: 'Tela dividida',
     mockup_tag: 'Sessão isolada • Ativo',
     mockup_split_tag: 'Lado a lado',
@@ -108,7 +108,7 @@ const TRANSLATIONS = {
     hero_subtitle:
       'Run multiple WhatsApp, Slack, Discord, Gmail, Telegram, and Notion accounts in isolated sessions — with 1-click Franz migration, Split View, Snippets, and smart RAM hibernation.',
     hero_compare: 'Compare with Franz',
-    hero_meta: 'v0.1.1 • Signed & notarized by Apple (macOS) • Local-first • No account required',
+    hero_meta: 'v0.1.2 • Signed & notarized by Apple (macOS) • Local-first • No account required',
     mockup_split: 'Split View',
     mockup_tag: 'Isolated session • Active',
     mockup_split_tag: 'Side by side',
