@@ -90,6 +90,7 @@ const TRANSLATIONS = {
     mac_note:
       '✓ macOS oficialmente assinado e notarizado pela Apple (Gatekeeper aprovado — abre direto sem avisos).',
     footer_right: 'Privacidade em primeiro lugar • Local-first',
+    footer_whdev: 'Um produto whdev',
     dl_mac_cta: 'Baixar Milo grátis para macOS',
     dl_win_cta: 'Baixar Milo grátis para Windows',
     dl_linux_cta: 'Baixar Milo grátis para Linux',
@@ -183,6 +184,7 @@ const TRANSLATIONS = {
     mac_note:
       '✓ Officially Developer ID signed & notarized by Apple for macOS (opens directly with zero Gatekeeper warnings).',
     footer_right: 'Privacy-first • Local-first',
+    footer_whdev: 'A whdev product',
     dl_mac_cta: 'Download Milo free for macOS',
     dl_win_cta: 'Download Milo free for Windows',
     dl_linux_cta: 'Download Milo free for Linux',
